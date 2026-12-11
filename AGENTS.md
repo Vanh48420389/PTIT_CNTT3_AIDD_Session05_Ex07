@@ -1,0 +1,11 @@
+# Quy ước dự án
+- Chỉ dùng Node 22 (`node:http`, `node:sqlite`), React và CSS thuần; không cài thêm thư viện ngoài.
+- Dữ liệu hủy lịch là xóa mềm qua cột `cancelled_at`; mọi truy vấn hiển thị và kiểm tra trùng giờ đều lọc `cancelled_at IS NULL`.
+- Danh sách lịch luôn sắp xếp theo `date ASC, start_time ASC` và hỗ trợ lọc `GET /api/bookings?roomId=<id>`.
+- Ngày hiển thị dạng `"Thứ Hai, 14/12"`, giờ dạng `"09:00–10:00"` (dấu `–`).
+- Danh sách hiển thị bằng thẻ `.booking-card` trong `.booking-list`, không dùng `<table>`.
+- Màu chính `#b3121b` (`--primary`), nút bo góc `8px`, tái sử dụng các class CSS có sẵn trong `src/styles.css`.
+- Hủy lịch xác nhận nội tuyến trên thẻ bằng nút `"Chắc chắn hủy"`, không dùng `window.confirm()`.
+- Trạng thái không có dữ liệu dùng `.empty-state` kèm lời nhắn tiếng Việt rõ ràng.
+- Màn "Lịch theo phòng" chọn một phòng, hiển thị rõ người đặt + tiêu đề + ngày giờ, và chỉ để xem (không có nút sửa hay hủy).
+- Không thay đổi hành vi của ba màn cũ (`Phòng họp`, `Đặt phòng`, `Lịch của tôi`) và các API hiện có.
